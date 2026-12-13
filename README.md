@@ -3,7 +3,7 @@
 An open-source, interactive deterministic planning tool for national/regional radiotherapy capacity modeling (2025–2045) and hospital-level medical physics staffing under the **IPEM 2017** framework.
 
 ## Live Web App
-- **Interactive Calculator:** `https://thanhtaiphys.github.io/rt-workforce-planner/`
+- **Interactive Calculator:** `https://thanhtaiduong.com/rt-workforce-planner/`
 
 ## Features
 1. **National / Regional Planner (2025–2045):**
@@ -23,3 +23,16 @@ Outputs are deterministic planning calculations under user-selected assumptions,
 
 ## Author & License
 Created by **Thanh Tai Duong**. Released under the [MIT License](LICENSE).
+
+<!-- canonical-academic-profile-start -->
+---
+
+### Author & Canonical Academic Reference
+
+Interactive Global Radiotherapy Equipment & Medical Physics Workforce Planner developed by **Thanh-Tai Duong, Ph.D.**
+
+- **Author:** Thanh-Tai Duong, Ph.D. (Thanh Tai Duong · TS. Dương Thanh Tài)
+- **Official Website:** [https://thanhtaiduong.com/](https://thanhtaiduong.com/)
+- **Publications (69 Records):** [https://thanhtaiduong.com/publications/](https://thanhtaiduong.com/publications/)
+- **ORCID:** [0000-0001-7276-8105](https://orcid.org/0000-0001-7276-8105) · **Google Scholar:** [Profile](https://scholar.google.com/citations?hl=en&user=D_fwrx4AAAAJ) · **Web of Science:** [U-9445-2018](https://www.webofscience.com/wos/author/record/U-9445-2018)
+<!-- canonical-academic-profile-end -->
