@@ -89,9 +89,11 @@ The five-region dataset embedded in `index.html` satisfies exact national conser
 
 ## 5. Key Literature References
 
-1. **IARC GLOBOCAN 2024 (Cancer Tomorrow):** Demographic cancer incidence projections (2025–2045).
-2. **Atun R, et al.** Expanding global access to radiotherapy. *Lancet Oncology*. 2015;16(10):1153–1186.
-3. **IPEM Policy Statement (2017):** Recommendations for the Provision of a Physics Service to Radiotherapy.
-4. **Battista JJ, et al.** Medical physics staffing for radiation oncology: a decade of experience in Ontario, Canada. *J Appl Clin Med Phys*. 2012;13(1):3704.
-5. **Zhu H, et al.** Global radiotherapy workforce and equipment analyses. *Lancet Global Health*. 2024.
-6. **Nguyen TV, et al.** Radiotherapy access and oncology landscape in Vietnam. *JCO Global Oncology*. 2025.
+The deterministic assumptions and benchmarks follow the sources cited in the application footer (`index.html`):
+
+1. **IARC GLOBOCAN 2024 (*Cancer Tomorrow*):** Demographic cancer incidence projections (2025–2045).
+2. **Atun et al.** (*Lancet Oncology*, 2015): Global radiotherapy utilization and LINAC throughput benchmarks (`8,000` fractions/LINAC/year on an 8-hour day).
+3. **IPEM Policy Statement (2017):** Recommendations for the provision of a medical physics service to radiotherapy (equipment + workload WTE and `≥ 2.0 WTE` departmental minimum floor).
+4. **Battista et al.** (*Journal of Applied Clinical Medical Physics*, 2012): Patient-based medical physics staffing benchmark (Ontario experience).
+5. **Zhu et al.** (*The Lancet Global Health*, 2024): Global radiotherapy demand and workforce modeling benchmarks.
+6. **Nguyen et al.** (*JCO Global Oncology*, 2025): Vietnam radiotherapy equipment baseline context.
