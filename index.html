@@ -4,7 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Thanh Tai Duong">
+<meta name="description" content="Open-source deterministic radiotherapy equipment and medical physics workforce planner (2025–2045) with GLOBOCAN 2024 incidence modeling, sensitivity tornado analysis, IPEM 2017 hospital staffing, and Vietnam's audited 2025 regional atlas.">
+<link rel="canonical" href="https://thanhtaiduong.com/rt-workforce-planner/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Global Radiotherapy Equipment &amp; Medical Physics Workforce Planner">
+<meta property="og:description" content="Interactive deterministic radiotherapy capacity modeling (2025–2045), sensitivity tornado analysis, IPEM 2017 hospital staffing, and Vietnam's audited 2025 regional workforce atlas.">
+<meta property="og:url" content="https://thanhtaiduong.com/rt-workforce-planner/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Global Radiotherapy Equipment &amp; Medical Physics Workforce Planner">
+<meta name="twitter:description" content="Open-source radiotherapy LINAC and medical physics workforce capacity planner (2025–2045) with IPEM 2017 hospital staffing and sensitivity tornado analysis.">
 <title>Global Radiotherapy Equipment &amp; Medical Physics Workforce Planner</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Global Radiotherapy Equipment & Medical Physics Workforce Planner",
+  "url": "https://thanhtaiduong.com/rt-workforce-planner/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "softwareVersion": "2.0.1",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/thanhtaiphys/rt-workforce-planner",
+  "description": "Open-source deterministic planning tool for national/regional radiotherapy LINAC capacity modeling (2025-2045), sensitivity tornado analysis, IPEM 2017 hospital staffing, and Vietnam's audited 2025 regional medical physics workforce atlas.",
+  "author": {
+    "@type": "Person",
+    "name": "Thanh-Tai Duong",
+    "alternateName": "Thanh Tai Duong",
+    "url": "https://thanhtaiduong.com/",
+    "sameAs": [
+      "https://orcid.org/0000-0001-7276-8105",
+      "https://github.com/thanhtaiphys"
+    ]
+  }
+}
+</script>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -110,6 +143,11 @@
     transition: background 0.15s;
   }
   .hdr-btn:hover { background: rgba(255, 255, 255, 0.24); }
+  .hdr-btn:focus-visible, .tab-btn:focus-visible, .chip:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .hdr-btn:focus-visible { outline-color: #ffffff; }
 
   .container { max-width: 1400px; margin: 0 auto; padding: 20px 24px 44px; }
 
@@ -148,7 +186,17 @@
     gap: 20px;
     align-items: start;
   }
+  .grid-main > div, .charts-grid > div, .kpi-grid > div, .gauge-row > div, .two-col > div {
+    min-width: 0;
+  }
+  svg { max-width: 100%; height: auto; }
   @media (max-width: 1020px) { .grid-main { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    header { padding: 18px 16px; }
+    .container { padding: 16px 14px 36px; }
+    .card { padding: 14px 14px; }
+    .two-col { grid-template-columns: 1fr; }
+  }
 
   .card {
     background: var(--surface);
@@ -352,28 +400,28 @@
 <header>
   <div class="hdr-inner">
     <div>
-      <span class="hdr-badge">Open-Source Planning Suite • v2.0</span>
+      <span class="hdr-badge">Open-Source Planning Suite • v2.0.1</span>
       <h1>Global Radiotherapy Equipment &amp; Medical Physics Workforce Planner</h1>
       <p>Interactive capacity modeling (2025–2045), sensitivity tornado analysis, IPEM 2017 hospital staffing, and Vietnam's audited 2025 regional workforce atlas. Fully customizable for any country or province.</p>
     </div>
     <div class="hdr-actions">
-      <button class="hdr-btn" onclick="toggleTheme()" id="themeBtn">Dark Mode</button>
-      <button class="hdr-btn" onclick="resetVietnam()">Reset Base Case</button>
-      <button class="hdr-btn" onclick="exportCSV()">Export CSV</button>
-      <button class="hdr-btn" onclick="window.print()">Print / PDF</button>
+      <button type="button" class="hdr-btn" onclick="toggleTheme()" id="themeBtn" aria-pressed="false">Dark Mode</button>
+      <button type="button" class="hdr-btn" onclick="resetVietnam()">Reset Base Case</button>
+      <button type="button" class="hdr-btn" onclick="exportCSV()">Export CSV</button>
+      <button type="button" class="hdr-btn" onclick="window.print()">Print / PDF</button>
     </div>
   </div>
 </header>
 
-<div class="container">
-  <div class="nav-bar">
-    <button class="tab-btn active" id="tabNatBtn" onclick="switchTab('nat')">1. National / Regional Planner (2025–2045)</button>
-    <button class="tab-btn" id="tabHospBtn" onclick="switchTab('hosp')">2. Hospital Staffing Calculator (IPEM 2017)</button>
-    <button class="tab-btn" id="tabRegBtn" onclick="switchTab('reg')">3. Vietnam 2025 Regional Workforce Atlas</button>
+<main class="container">
+  <div class="nav-bar" role="tablist" aria-label="Planner views">
+    <button type="button" class="tab-btn active" id="tabNatBtn" role="tab" aria-selected="true" aria-controls="panelNat" onclick="switchTab('nat')">1. National / Regional Planner (2025–2045)</button>
+    <button type="button" class="tab-btn" id="tabHospBtn" role="tab" aria-selected="false" aria-controls="panelHosp" onclick="switchTab('hosp')">2. Hospital Staffing Calculator (IPEM 2017)</button>
+    <button type="button" class="tab-btn" id="tabRegBtn" role="tab" aria-selected="false" aria-controls="panelReg" onclick="switchTab('reg')">3. Vietnam 2025 Regional Workforce Atlas</button>
   </div>
 
   <!-- ==================== TAB 1: NATIONAL / REGIONAL ==================== -->
-  <div id="panelNat" class="grid-main">
+  <div id="panelNat" class="grid-main" role="tabpanel" aria-labelledby="tabNatBtn">
     <div>
       <div class="card">
         <h2>Country / Region Profile <span class="sub-pill">Global</span></h2>
@@ -412,56 +460,56 @@
           <div class="field-head"><label for="utilPct">RT Utilization Rate</label><span class="val-badge" id="utilLbl">50%</span></div>
           <input type="range" id="utilPct" min="15" max="70" step="1" value="50" oninput="calcNat()">
           <div class="chips">
-            <button class="chip" onclick="setSlider('utilPct',25)">25%</button>
-            <button class="chip" onclick="setSlider('utilPct',35)">35%</button>
-            <button class="chip" onclick="setSlider('utilPct',50)">50% Base</button>
-            <button class="chip" onclick="setSlider('utilPct',64)">64% Re-tx</button>
+            <button type="button" class="chip" onclick="setSlider('utilPct',25)">25%</button>
+            <button type="button" class="chip" onclick="setSlider('utilPct',35)">35%</button>
+            <button type="button" class="chip" onclick="setSlider('utilPct',50)">50% Base</button>
+            <button type="button" class="chip" onclick="setSlider('utilPct',64)">64% Re-tx</button>
           </div>
         </div>
         <div class="field">
           <div class="field-head"><label for="fxCourse">Fractions / Course</label><span class="val-badge" id="fxLbl">25 fx</span></div>
           <input type="range" id="fxCourse" min="10" max="35" step="1" value="25" oninput="calcNat()">
           <div class="chips">
-            <button class="chip" onclick="setSlider('fxCourse',15)">15 fx</button>
-            <button class="chip" onclick="setSlider('fxCourse',20)">20 fx</button>
-            <button class="chip" onclick="setSlider('fxCourse',25)">25 Base</button>
-            <button class="chip" onclick="setSlider('fxCourse',30)">30 fx</button>
+            <button type="button" class="chip" onclick="setSlider('fxCourse',15)">15 fx</button>
+            <button type="button" class="chip" onclick="setSlider('fxCourse',20)">20 fx</button>
+            <button type="button" class="chip" onclick="setSlider('fxCourse',25)">25 Base</button>
+            <button type="button" class="chip" onclick="setSlider('fxCourse',30)">30 fx</button>
           </div>
         </div>
         <div class="field">
           <div class="field-head"><label for="opHours">Daily Operating Hours</label><span class="val-badge" id="hrsLbl">8 h/day</span></div>
           <input type="range" id="opHours" min="8" max="20" step="1" value="8" oninput="calcNat()">
           <div class="chips">
-            <button class="chip" onclick="setSlider('opHours',8)">8 h</button>
-            <button class="chip" onclick="setSlider('opHours',12)">12 h</button>
-            <button class="chip" onclick="setSlider('opHours',16)">16 h</button>
-            <button class="chip" onclick="setSlider('opHours',20)">20 h</button>
+            <button type="button" class="chip" onclick="setSlider('opHours',8)">8 h</button>
+            <button type="button" class="chip" onclick="setSlider('opHours',12)">12 h</button>
+            <button type="button" class="chip" onclick="setSlider('opHours',16)">16 h</button>
+            <button type="button" class="chip" onclick="setSlider('opHours',20)">20 h</button>
           </div>
         </div>
         <div class="field">
           <div class="field-head"><label for="downPct">Machine Downtime</label><span class="val-badge" id="downLbl">0%</span></div>
           <input type="range" id="downPct" min="0" max="40" step="1" value="0" oninput="calcNat()">
           <div class="chips">
-            <button class="chip" onclick="setSlider('downPct',0)">0%</button>
-            <button class="chip" onclick="setSlider('downPct',15)">15%</button>
-            <button class="chip" onclick="setSlider('downPct',25)">25%</button>
+            <button type="button" class="chip" onclick="setSlider('downPct',0)">0%</button>
+            <button type="button" class="chip" onclick="setSlider('downPct',15)">15%</button>
+            <button type="button" class="chip" onclick="setSlider('downPct',25)">25%</button>
           </div>
         </div>
         <div class="field">
           <div class="field-head"><label for="ptsPerMp">Patients / MP / Year</label><span class="val-badge" id="ptsMpLbl">200</span></div>
           <input type="range" id="ptsPerMp" min="150" max="500" step="10" value="200" oninput="calcNat()">
           <div class="chips">
-            <button class="chip" onclick="setSlider('ptsPerMp',200)">200 Base</button>
-            <button class="chip" onclick="setSlider('ptsPerMp',260)">260 Ontario</button>
-            <button class="chip" onclick="setSlider('ptsPerMp',450)">450 Global</button>
+            <button type="button" class="chip" onclick="setSlider('ptsPerMp',200)">200 Base</button>
+            <button type="button" class="chip" onclick="setSlider('ptsPerMp',260)">260 Ontario</button>
+            <button type="button" class="chip" onclick="setSlider('ptsPerMp',450)">450 Global</button>
           </div>
         </div>
         <div class="field">
           <div class="field-head"><label for="growthMult">Supply Growth Multiple</label><span class="val-badge" id="multLbl">1.0×</span></div>
           <input type="range" id="growthMult" min="0.5" max="3.0" step="0.25" value="1.0" oninput="calcNat()">
           <div class="chips">
-            <button class="chip" onclick="setSlider('growthMult',1)">1× Trend</button>
-            <button class="chip" onclick="setSlider('growthMult',2)">2× Accelerated</button>
+            <button type="button" class="chip" onclick="setSlider('growthMult',1)">1× Trend</button>
+            <button type="button" class="chip" onclick="setSlider('growthMult',2)">2× Accelerated</button>
           </div>
         </div>
         <h3>2030 Policy Targets (per 1M Pop.)</h3>
@@ -478,17 +526,17 @@
       <div class="gauge-row">
         <div class="gauge-card">
           <div class="gauge-title">2025 LINAC Coverage</div>
-          <svg id="gLinac25" viewBox="0 0 180 105" width="170" height="98"></svg>
+          <svg id="gLinac25" viewBox="0 0 180 105" width="170" height="98" role="img" aria-label="2025 LINAC coverage gauge"></svg>
           <div class="gauge-sub" id="gLinac25Sub">—</div>
         </div>
         <div class="gauge-card">
           <div class="gauge-title">2025 MP Coverage (Patient-Based)</div>
-          <svg id="gMp25" viewBox="0 0 180 105" width="170" height="98"></svg>
+          <svg id="gMp25" viewBox="0 0 180 105" width="170" height="98" role="img" aria-label="2025 medical physicist coverage gauge"></svg>
           <div class="gauge-sub" id="gMp25Sub">—</div>
         </div>
         <div class="gauge-card">
           <div class="gauge-title">2045 Projected LINAC Coverage</div>
-          <svg id="gLinac45" viewBox="0 0 180 105" width="170" height="98"></svg>
+          <svg id="gLinac45" viewBox="0 0 180 105" width="170" height="98" role="img" aria-label="2045 projected LINAC coverage gauge"></svg>
           <div class="gauge-sub" id="gLinac45Sub">—</div>
         </div>
       </div>
@@ -505,7 +553,7 @@
       <div class="charts-grid">
         <div class="chart-box">
           <div class="chart-title">(a) LINAC Requirement vs. Supply (Shaded Deficit Area)</div>
-          <svg id="svgLinac" viewBox="0 0 470 260" width="100%"></svg>
+          <svg id="svgLinac" viewBox="0 0 470 260" width="100%" role="img" aria-label="LINAC requirement versus projected supply from 2025 to 2045"></svg>
           <div class="legend">
             <span class="leg-item"><span class="leg-swatch" style="background:#dc2626;"></span>Modeled Need</span>
             <span class="leg-item"><span class="leg-swatch" style="background:#1d4ed8;"></span>Projected Supply</span>
@@ -514,7 +562,7 @@
         </div>
         <div class="chart-box">
           <div class="chart-title">(b) Medical Physicist Need vs. IPEM Band &amp; Supply</div>
-          <svg id="svgMp" viewBox="0 0 470 260" width="100%"></svg>
+          <svg id="svgMp" viewBox="0 0 470 260" width="100%" role="img" aria-label="Medical physicist requirement versus IPEM 2017 fleet band and projected supply"></svg>
           <div class="legend">
             <span class="leg-item"><span class="leg-swatch" style="background:#dc2626;"></span>Patient-Based Need</span>
             <span class="leg-item"><span class="leg-swatch" style="background:rgba(15,118,110,0.22);border:1px solid #0f766e;"></span>IPEM 2017 Fleet Band</span>
@@ -526,7 +574,7 @@
       <!-- Tornado Sensitivity Chart -->
       <div class="card">
         <h2>Sensitivity Tornado: Impact of Key Levers on 2045 LINAC Requirement <span class="sub-pill">Hover bars for values</span></h2>
-        <svg id="svgTornado" viewBox="0 0 820 195" width="100%"></svg>
+        <svg id="svgTornado" viewBox="0 0 820 195" width="100%" role="img" aria-label="Sensitivity tornado chart for 2045 LINAC requirement"></svg>
       </div>
 
       <div class="card">
@@ -546,7 +594,7 @@
   </div>
 
   <!-- ==================== TAB 2: HOSPITAL / DEPARTMENT ==================== -->
-  <div id="panelHosp" class="grid-main hidden">
+  <div id="panelHosp" class="grid-main hidden" role="tabpanel" aria-labelledby="tabHospBtn">
     <div>
       <div class="card">
         <h2>Department Profile <span class="sub-pill">IPEM 2017</span></h2>
@@ -592,7 +640,7 @@
           <div class="meter-labels"><span>0</span><span>320 (8h Std)</span><span>450 (High)</span><span>600+ (Multi-Shift)</span><span>900+</span></div>
         </div>
         <div style="margin-top:16px;">
-          <svg id="svgHospBar" viewBox="0 0 760 120" width="100%"></svg>
+          <svg id="svgHospBar" viewBox="0 0 760 120" width="100%" role="img" aria-label="Comparison of current medical physicists against IPEM 2017 and Decree 332 benchmarks"></svg>
         </div>
       </div>
 
@@ -600,16 +648,18 @@
 
       <div class="card">
         <h2>IPEM 2017 Component Breakdown</h2>
-        <table>
-          <thead><tr><th>Staffing Component</th><th>Formula Basis</th><th>Recommended WTE</th></tr></thead>
-          <tbody id="hospTbody"></tbody>
-        </table>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Staffing Component</th><th>Formula Basis</th><th>Recommended WTE</th></tr></thead>
+            <tbody id="hospTbody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ==================== TAB 3: VIETNAM 2025 REGIONAL ATLAS ==================== -->
-  <div id="panelReg" class="hidden">
+  <div id="panelReg" class="hidden" role="tabpanel" aria-labelledby="tabRegBtn">
     <div class="kpi-grid">
       <div class="kpi"><div class="k-label">Audited 2025 MPs</div><div class="k-val">227</div><div class="k-sub">2.22/M • 65 harmonized institutions</div></div>
       <div class="kpi red"><div class="k-label">Small-Team Fragility</div><div class="k-val">63.1%</div><div class="k-sub">41/65 institutions list only 1–2 MPs</div></div>
@@ -621,17 +671,17 @@
       <div class="chart-box">
         <div class="chart-title" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <span>Regional Distribution Across Vietnam's Five Regions</span>
-          <select id="regMetric" style="width:auto;padding:4px 8px;font-size:0.8rem;" onchange="drawRegional()">
+          <select id="regMetric" aria-label="Select regional workforce metric" style="width:auto;padding:4px 8px;font-size:0.8rem;" onchange="drawRegional()">
             <option value="grad">Postgraduate Share (% Master's/PhD, 2025)</option>
             <option value="mps">Listed Medical Physicists (2018 vs. 2025)</option>
             <option value="linacs">Installed LINACs (2018 vs. 2025)</option>
           </select>
         </div>
-        <svg id="svgReg" viewBox="0 0 470 250" width="100%"></svg>
+        <svg id="svgReg" viewBox="0 0 470 250" width="100%" role="img" aria-label="Regional distribution across Vietnam's five regions"></svg>
       </div>
       <div class="chart-box">
         <div class="chart-title">Institutional Listing Depth (65 Institutions, 227 MPs)</div>
-        <svg id="svgDepth" viewBox="0 0 470 250" width="100%"></svg>
+        <svg id="svgDepth" viewBox="0 0 470 250" width="100%" role="img" aria-label="Institutional medical physicist listing depth across 65 institutions"></svg>
         <div class="legend">
           <span class="leg-item"><span class="leg-swatch" style="background:#1d4ed8;"></span>% of Institutions (n = 65)</span>
           <span class="leg-item"><span class="leg-swatch" style="background:#0f766e;"></span>% of Listed MPs (n = 227)</span>
@@ -660,9 +710,9 @@
   </div>
 
   <footer>
-    <strong>Methodological Note:</strong> Outputs are deterministic planning calculations under stated assumptions, not probabilistic forecasts. Base-case cancer incidence projections for Vietnam (2025–2045) follow IARC GLOBOCAN 2024 (Cancer Tomorrow, demographic change only). Staffing benchmarks follow Atun et al. (<em>Lancet Oncol</em> 2015), IPEM Policy Statement (2017), Battista et al. (<em>JACMP</em> 2012), Zhu et al. (<em>Lancet Glob Health</em> 2024), and Nguyen et al. (<em>JCO Glob Oncol</em> 2025). Author: Thanh Tai Duong.
+    <strong>Methodological Note:</strong> Outputs are deterministic planning calculations under stated assumptions, not probabilistic forecasts. Base-case cancer incidence projections for Vietnam (2025–2045) follow IARC GLOBOCAN 2024 (Cancer Tomorrow, demographic change only). Staffing benchmarks follow Atun et al. (<em>Lancet Oncol</em> 2015), IPEM Policy Statement (2017), Battista et al. (<em>JACMP</em> 2012), Zhu et al. (<em>Lancet Glob Health</em> 2024), and Nguyen et al. (<em>JCO Glob Oncol</em> 2025). Author: <a href="https://thanhtaiduong.com/" rel="noopener" style="color:var(--primary);text-decoration:none;font-weight:600;">Thanh-Tai Duong, Ph.D.</a> (<a href="https://orcid.org/0000-0001-7276-8105" rel="noopener" style="color:var(--primary);text-decoration:none;">ORCID</a>).
   </footer>
-</div>
+</main>
 
 <script>
 const VN_INC = { 2025: 182485, 2030: 207418, 2035: 231385, 2040: 253054, 2045: 271399 };
@@ -685,14 +735,20 @@ function hideTip() { document.getElementById("tooltip").style.opacity = 0; }
 function toggleTheme() {
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
   document.documentElement.setAttribute("data-theme", isDark ? "" : "dark");
-  document.getElementById("themeBtn").textContent = isDark ? "Dark Mode" : "Light Mode";
+  const btn = document.getElementById("themeBtn");
+  btn.textContent = isDark ? "Dark Mode" : "Light Mode";
+  btn.setAttribute("aria-pressed", String(!isDark));
   calcNat(); calcHosp(); drawRegional(); drawDepth();
 }
 
 function switchTab(which) {
   ["nat","hosp","reg"].forEach(k => {
-    document.getElementById("panel" + k[0].toUpperCase() + k.slice(1)).classList.toggle("hidden", which !== k);
-    document.getElementById("tab" + k[0].toUpperCase() + k.slice(1) + "Btn").classList.toggle("active", which === k);
+    const panel = document.getElementById("panel" + k[0].toUpperCase() + k.slice(1));
+    const tabBtn = document.getElementById("tab" + k[0].toUpperCase() + k.slice(1) + "Btn");
+    const active = which === k;
+    panel.classList.toggle("hidden", !active);
+    tabBtn.classList.toggle("active", active);
+    tabBtn.setAttribute("aria-selected", String(active));
   });
   if (which === "hosp") calcHosp();
   else if (which === "reg") { drawRegional(); drawDepth(); }
@@ -1121,10 +1177,13 @@ function exportCSV() {
   if (!lastRows.length) return;
   const hdr = ["Year","New_Cancer_Cases","RT_Patients","Required_LINACs","LINAC_Supply","LINAC_Coverage_Pct","Required_MPs","IPEM_Fleet_Lo","IPEM_Fleet_Hi","MP_Supply","MP_Coverage_Pct"];
   const lines = [hdr.join(",")].concat(lastRows.map(r => [r.yr,r.inc,r.pts,r.reqL,r.supL,r.covL,r.reqM,r.ipemLo,r.ipemHi,r.supM,r.covM].join(",")));
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" }));
+  a.href = url;
   a.download = "Radiotherapy_Workforce_Projection.csv";
   a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
 calcNat(); calcHosp(); drawRegional(); drawDepth();

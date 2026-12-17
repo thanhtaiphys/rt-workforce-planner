@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "Global Radiotherapy Equipment & Medical Physics Workforce Planner"
+message: "If you use this software in health-system planning, policy analysis, or academic research, please cite it using the metadata below."
+type: software
+version: "2.0.1"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/thanhtaiphys/rt-workforce-planner"
+url: "https://thanhtaiduong.com/rt-workforce-planner/"
+authors:
+  - family-names: Duong
+    given-names: Thanh-Tai
+    orcid: "https://orcid.org/0000-0001-7276-8105"
+    affiliation: "Department of Medical Physics, Faculty of Medicine, Nguyen Tat Thanh University, Ho Chi Minh City, Viet Nam"
+keywords:
+  - radiotherapy
+  - medical physics
+  - workforce planning
+  - LINAC capacity
+  - IPEM 2017
+  - GLOBOCAN 2024
+  - global oncology
+  - Vietnam
+abstract: >-
+  A zero-dependency, browser-based deterministic planning suite for national
+  and regional radiotherapy equipment (LINAC) and medical physics workforce
+  modeling (2025-2045), sensitivity tornado analysis, IPEM 2017 hospital
+  staffing calculations, and Vietnam's audited 2025 regional workforce atlas.
