@@ -1,0 +1,35 @@
+{
+  "title": "Global Radiotherapy Equipment & Medical Physics Workforce Planner (2025-2045) & IPEM 2017 Hospital Staffing Calculator",
+  "description": "Zero-dependency browser-based deterministic planning suite for national/regional radiotherapy LINAC and medical physics workforce modeling (2025-2045, GLOBOCAN 2024), sensitivity tornado analysis, IPEM 2017 hospital staffing, and Vietnam's audited 2025 regional workforce atlas. Live app: https://thanhtaiduong.com/rt-workforce-planner/",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Duong, Thanh-Tai",
+      "affiliation": "Department of Medical Physics, Faculty of Medicine, Nguyen Tat Thanh University, Ho Chi Minh City, Viet Nam",
+      "orcid": "0000-0001-7276-8105"
+    }
+  ],
+  "keywords": [
+    "radiotherapy",
+    "medical physics",
+    "workforce planning",
+    "LINAC capacity",
+    "IPEM 2017",
+    "GLOBOCAN 2024",
+    "global oncology",
+    "Vietnam"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://thanhtaiduong.com/rt-workforce-planner/",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://thanhtaiduong.com/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
